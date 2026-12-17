@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Suki · autorización de Mercado Libre</title>
+<style>body{font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:48px auto;padding:0 16px;color:#111;line-height:1.45}code{background:#f2f2f2;padding:2px 5px;border-radius:4px;word-break:break-all}button{font-size:16px;padding:10px 16px;border-radius:6px;border:0;background:#2563eb;color:#fff;cursor:pointer}.ok{color:#1e7e34}.no{color:#b00020}</style></head>
+<body>
+<h1>Autorización de Mercado Libre</h1>
+<p id="msg"></p>
+<p id="acc" hidden><button id="cp" type="button">Copiar la dirección completa</button></p>
+<p>Volvé a Suki (<b>Más → Mercado Libre</b>), pegá la dirección en el cuadro y apretá <b>Conectar</b>.</p>
+<p style="color:#555;font-size:13px">Esta página es solo informativa: no guarda ni envía nada. El código vive únicamente en la barra de direcciones de tu navegador y vence en pocos minutos.</p>
+<script>
+(function(){var q=new URLSearchParams(location.search),m=document.getElementById('msg'),a=document.getElementById('acc');
+if(q.get('code')){m.innerHTML='<span class="ok"><b>Listo.</b></span> Mercado Libre te devolvió el código de autorización.';a.hidden=false;
+document.getElementById('cp').onclick=function(){navigator.clipboard.writeText(location.href).then(function(){document.getElementById('cp').textContent='Copiada'},function(){prompt('Copiá esta dirección:',location.href)})}}
+else if(q.get('error')){m.innerHTML='<span class="no"><b>No se autorizó.</b></span> Mercado Libre informó: '+String(q.get('error')).replace(/[<>&]/g,'')+'. Volvé a Suki y probá de nuevo.'}
+else{m.textContent='Esta es la dirección de retorno de Suki. Si llegaste acá sin pasar por la autorización, no hace falta hacer nada.'}})();
+</script></body></html>
